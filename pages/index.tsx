@@ -71,10 +71,26 @@ export default function Home() {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-dark-900 dark:via-dark-800 dark:to-slate-900 flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 bg-gradient-to-r from-primary-600 to-secondary-600 rounded-2xl flex items-center justify-center shadow-2xl mb-4 animate-pulse">
-            <span className="text-white font-bold text-2xl">M</span>
+          <div className="relative">
+            {/* Main logo container */}
+            <div className="w-20 h-20 bg-gradient-to-r from-primary-600 to-secondary-600 rounded-2xl flex items-center justify-center shadow-2xl mb-4 animate-pulse relative overflow-hidden">
+              {/* Animated background effect */}
+              <div className="absolute inset-0 bg-gradient-to-r from-primary-400/20 to-secondary-400/20 animate-pulse"></div>
+              {/* Letter M */}
+              <span className="text-white font-bold text-3xl relative z-10">M</span>
+              {/* Floating particles */}
+              <div className="absolute -top-1 -right-1 w-3 h-3 bg-white/30 rounded-full animate-bounce-gentle"></div>
+              <div className="absolute -bottom-1 -left-1 w-2 h-2 bg-white/20 rounded-full animate-bounce-gentle" style={{ animationDelay: '0.5s' }}></div>
+            </div>
+            {/* Loading text */}
+            <div className="text-dark-600 dark:text-dark-300 font-medium">
+              Loading Portfolio
+            </div>
+            {/* Progress bar */}
+            <div className="w-32 h-1 bg-dark-200 dark:bg-dark-700 rounded-full mt-4 mx-auto overflow-hidden">
+              <div className="h-full bg-gradient-to-r from-primary-500 to-secondary-500 rounded-full animate-pulse" style={{ width: '60%' }}></div>
+            </div>
           </div>
-          <div className="w-8 h-1 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-full animate-pulse"></div>
         </div>
       </div>
     );
@@ -105,6 +121,7 @@ export default function Home() {
 
         {/* Favicon */}
         <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
