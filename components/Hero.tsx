@@ -1,22 +1,22 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 
+const ROLES = [
+  'Software Engineer',
+  'Full Stack Developer', 
+  'Go Developer',
+  'Network Engineer',
+  'Computer Science Student'
+];
+
 export default function Hero() {
   const [currentRole, setCurrentRole] = useState(0);
   const [displayText, setDisplayText] = useState('');
   const [isTyping, setIsTyping] = useState(true);
 
-  const roles = [
-    'Software Engineer',
-    'Full Stack Developer', 
-    'Go Developer',
-    'Network Engineer',
-    'Computer Science Student'
-  ];
-
   useEffect(() => {
     let timeout: NodeJS.Timeout;
-    const currentRoleText = roles[currentRole];
+    const currentRoleText = ROLES[currentRole];
     
     if (isTyping) {
       if (displayText.length < currentRoleText.length) {
@@ -34,13 +34,13 @@ export default function Hero() {
           setDisplayText(displayText.slice(0, -1));
         }, 50);
       } else {
-        setCurrentRole((prev) => (prev + 1) % roles.length);
+        setCurrentRole((prev) => (prev + 1) % ROLES.length);
         setIsTyping(true);
       }
     }
 
     return () => clearTimeout(timeout);
-  }, [displayText, isTyping, currentRole, roles]);
+  }, [displayText, isTyping, currentRole]);
 
   return (
     <section id="profile" className="relative min-h-screen flex items-center justify-center overflow-hidden">

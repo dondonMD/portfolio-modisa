@@ -110,61 +110,8 @@ export default function App({ Component, pageProps }: AppProps) {
         <meta httpEquiv="Cache-Control" content="public, max-age=31536000" />
       </Head>
       
-      {/* Loading Screen */}
-      <div id="loading-screen" className="fixed inset-0 z-50 bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-dark-900 dark:via-dark-800 dark:to-slate-900 flex items-center justify-center transition-opacity duration-500">
-        <div className="text-center">
-          <div className="w-16 h-16 bg-gradient-to-r from-primary-600 to-secondary-600 rounded-2xl flex items-center justify-center shadow-2xl mb-4 animate-pulse">
-            <span className="text-white font-bold text-2xl">M</span>
-          </div>
-          <div className="w-8 h-1 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-full animate-pulse"></div>
-          <p className="text-sm text-dark-500 dark:text-dark-400 mt-4">Loading...</p>
-        </div>
-      </div>
-
       {/* Main App */}
-      <div id="app-root">
-        <Component {...pageProps} />
-      </div>
-
-      {/* Hide loading screen after app loads */}
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `
-            window.addEventListener('load', function() {
-              const loadingScreen = document.getElementById('loading-screen');
-              if (loadingScreen) {
-                loadingScreen.style.opacity = '0';
-                setTimeout(() => {
-                  loadingScreen.style.display = 'none';
-                }, 500);
-              }
-            });
-          `,
-        }}
-      />
-
-      {/* Analytics (replace with your tracking ID) */}
-      {process.env.NODE_ENV === 'production' && (
-        <>
-          <script
-            async
-            src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"
-          />
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', 'GA_MEASUREMENT_ID', {
-                  page_title: document.title,
-                  page_location: window.location.href,
-                });
-              `,
-            }}
-          />
-        </>
-      )}
+      <Component {...pageProps} />
     </>
   );
 }

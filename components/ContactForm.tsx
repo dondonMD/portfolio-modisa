@@ -34,8 +34,8 @@ export default function ContactForm() {
     {
       icon: '📱',
       title: 'Phone',
-      value: '+263 77 123 4567',
-      link: 'tel:+263771234567'
+      value: '+263 780 695 433',
+      link: 'tel:+263780695433'
     },
     {
       icon: '📍',
@@ -107,11 +107,11 @@ export default function ContactForm() {
     setSubmitStatus('idle');
 
     try {
-      // Simulate form submission
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      // Build mailto link with form data
+      const body = `Hi Modisa,\n\nMy name is ${formData.name}.\n\n${formData.message}\n\nBest regards,\n${formData.name}\nEmail: ${formData.email}`;
+      const mailtoLink = `mailto:modisamokoena@gmail.com?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(body)}`;
       
-      // In a real application, you would send the data to your backend
-      console.log('Form submitted:', formData);
+      window.open(mailtoLink, '_self');
       
       setSubmitStatus('success');
       setFormData({ name: '', email: '', subject: '', message: '' });
