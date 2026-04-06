@@ -60,7 +60,7 @@ export default function EnhancedSkills() {
     { name: 'Network Administration', level: 85, category: 'Networking', icon: '🌐', description: 'TCP/IP, routing, switching, troubleshooting' },
     { name: 'Network Security', level: 80, category: 'Networking', icon: '🔒', description: 'Firewalls, VPNs, security protocols' },
     { name: 'CompTIA A+', level: 90, category: 'Networking', icon: '🏆', description: 'Hardware, software, troubleshooting' },
-    { name: 'CompTIA Network+', level: 85, category: 'Networking', icon: '🏆', description: 'Network infrastructure, protocols' },
+    { name: 'CompTIA Security+', level: 50, category: 'Networking', icon: '🛡️', description: 'Security principles, risk management (In progress)' },
   ];
 
   const experiences: Experience[] = [
@@ -90,12 +90,12 @@ export default function EnhancedSkills() {
       verified: true
     },
     {
-      name: 'CompTIA Network+',
+      name: 'CompTIA Security+',
       issuer: 'CompTIA',
-      date: '2025',
-      credentialId: 'COMP001002',
-      icon: '🌐',
-      verified: true
+      date: 'In Progress',
+      credentialId: 'Pending',
+      icon: '🛡️',
+      verified: false
     }
   ];
 

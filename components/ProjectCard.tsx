@@ -58,7 +58,7 @@ export default function ProjectCard() {
         'Implemented Redux for centralized state management'
       ],
       github: '',
-      demo: 'https://ecommerce-platform-bay.vercel.app',
+      demo: 'https://ecommerce-platform-bgs96qaap-modisa-donald-mukwenas-projects.vercel.app',
       image: '/assets/projects/ecommerce.jpg',
       status: 'completed',
       featured: true,
@@ -66,6 +66,43 @@ export default function ProjectCard() {
         users: '500+',
         performance: '95% Lighthouse Score',
         coverage: '85% Test Coverage'
+      }
+    },
+    {
+      id: 'api-gateway',
+      title: 'Microservices API Gateway',
+      description: 'High-performance API gateway built in Go with load balancing and authentication.',
+      longDescription: 'A production-ready API gateway that handles routing, load balancing, authentication, and rate limiting for microservices architecture. Designed for high throughput and low latency.',
+      category: 'Go/Backend',
+      technologies: ['Go', 'Redis', 'JWT', 'Docker', 'Kubernetes', 'Prometheus'],
+      features: [
+        'Dynamic service discovery',
+        'Load balancing with health checks',
+        'JWT-based authentication',
+        'Rate limiting and throttling',
+        'Request/response transformation',
+        'Metrics collection and monitoring',
+        'Circuit breaker pattern implementation'
+      ],
+      challenges: [
+        'Handling high concurrent requests',
+        'Implementing efficient load balancing',
+        'Managing service discovery dynamically',
+        'Ensuring zero-downtime deployments'
+      ],
+      solutions: [
+        'Go\'s goroutines for concurrent request handling',
+        'Weighted round-robin load balancing algorithm',
+        'Consul for service discovery and health checking',
+        'Blue-green deployment strategy with Kubernetes'
+      ],
+      github: 'https://github.com/dondonMD/microservices-api-gateway',
+      image: '/assets/projects/api-gateway.jpg',
+      status: 'completed',
+      featured: true,
+      metrics: {
+        performance: '10k+ RPS handled',
+        coverage: '90% Test Coverage'
       }
     },
     {
@@ -140,43 +177,6 @@ export default function ProjectCard() {
       metrics: {
         users: '200+',
         performance: '92% Lighthouse Score'
-      }
-    },
-    {
-      id: 'api-gateway',
-      title: 'Microservices API Gateway',
-      description: 'High-performance API gateway built in Go with load balancing and authentication.',
-      longDescription: 'A production-ready API gateway that handles routing, load balancing, authentication, and rate limiting for microservices architecture. Designed for high throughput and low latency.',
-      category: 'Go/Backend',
-      technologies: ['Go', 'Redis', 'JWT', 'Docker', 'Kubernetes', 'Prometheus'],
-      features: [
-        'Dynamic service discovery',
-        'Load balancing with health checks',
-        'JWT-based authentication',
-        'Rate limiting and throttling',
-        'Request/response transformation',
-        'Metrics collection and monitoring',
-        'Circuit breaker pattern implementation'
-      ],
-      challenges: [
-        'Handling high concurrent requests',
-        'Implementing efficient load balancing',
-        'Managing service discovery dynamically',
-        'Ensuring zero-downtime deployments'
-      ],
-      solutions: [
-        'Go\'s goroutines for concurrent request handling',
-        'Weighted round-robin load balancing algorithm',
-        'Consul for service discovery and health checking',
-        'Blue-green deployment strategy with Kubernetes'
-      ],
-      github: 'https://github.com/dondonMD/microservices-api-gateway',
-      image: '/assets/projects/api-gateway.jpg',
-      status: 'completed',
-      featured: true,
-      metrics: {
-        performance: '10k+ RPS handled',
-        coverage: '90% Test Coverage'
       }
     },
     {
