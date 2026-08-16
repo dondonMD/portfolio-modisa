@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
 
 interface Project {
   id: string;
@@ -13,7 +12,6 @@ interface Project {
   solutions: string[];
   github: string;
   demo?: string;
-  image: string;
   status: 'completed' | 'in-progress' | 'planned';
   featured: boolean;
   metrics?: {
@@ -59,7 +57,6 @@ export default function ProjectCard() {
       ],
       github: '',
       demo: 'https://ecommerce-platform-bgs96qaap-modisa-donald-mukwenas-projects.vercel.app',
-      image: '/assets/projects/ecommerce.jpg',
       status: 'completed',
       featured: true,
       metrics: {
@@ -97,7 +94,6 @@ export default function ProjectCard() {
         'Blue-green deployment strategy with Kubernetes'
       ],
       github: 'https://github.com/dondonMD/microservices-api-gateway',
-      image: '/assets/projects/api-gateway.jpg',
       status: 'completed',
       featured: true,
       metrics: {
@@ -134,7 +130,6 @@ export default function ProjectCard() {
         'Queue-based alert system with retry mechanisms'
       ],
       github: '',
-      image: '/assets/projects/network-monitor.jpg',
       status: 'in-progress',
       featured: true,
       metrics: {
@@ -171,7 +166,6 @@ export default function ProjectCard() {
         'User-centered design with extensive testing'
       ],
       github: '',
-      image: '/assets/projects/task-manager.jpg',
       status: 'in-progress',
       featured: false,
       metrics: {
@@ -208,7 +202,6 @@ export default function ProjectCard() {
         'Multi-factor authentication with blockchain verification'
       ],
       github: '',
-      image: '/assets/projects/blockchain-voting.jpg',
       status: 'in-progress',
       featured: false
     },
@@ -241,7 +234,6 @@ export default function ProjectCard() {
         'Continuous learning with online algorithms'
       ],
       github: '',
-      image: '/assets/projects/ml-recommendation.jpg',
       status: 'in-progress',
       featured: false,
       metrics: {

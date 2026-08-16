@@ -10,3 +10,6 @@ node_modules/
 
 # Ignore Next.js build
 .next/
+
+# Ignore TypeScript incremental build info
+*.tsbuildinfo

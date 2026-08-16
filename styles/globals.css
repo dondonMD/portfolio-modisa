@@ -89,10 +89,6 @@ body {
     @apply container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
   }
 
-  .text-balance {
-    text-wrap: balance;
-  }
-
   .glass-effect {
     @apply bg-white/10 dark:bg-dark-800/10 backdrop-blur-md border border-white/20 dark:border-dark-700/20;
   }
@@ -112,39 +108,16 @@ body {
     @apply h-full bg-gradient-to-r from-primary-500 to-secondary-500 rounded-full transition-all duration-1000 ease-out;
   }
 
-  .floating-element {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  .pulse-ring {
-    @apply absolute inset-0 rounded-full border-2 border-primary-400 animate-ping;
-  }
-
-  .code-block {
-    @apply bg-dark-900 text-dark-100 p-6 rounded-xl font-mono text-sm overflow-x-auto border border-dark-700;
-  }
-
   .badge {
     @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-primary-100 text-primary-800 dark:bg-primary-900/30 dark:text-primary-300;
   }
 
-  .badge-success {
-    @apply bg-secondary-100 text-secondary-800 dark:bg-secondary-900/30 dark:text-secondary-300;
-  }
-
-  .badge-warning {
-    @apply bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300;
-  }
 }
 
 /* Animations */
 @layer utilities {
   .animate-fade-in-up {
     animation: fadeInUp 0.6s ease-out forwards;
-  }
-
-  .animate-fade-in-down {
-    animation: fadeInDown 0.6s ease-out forwards;
   }
 
   .animate-fade-in-left {
@@ -154,31 +127,12 @@ body {
   .animate-fade-in-right {
     animation: fadeInRight 0.6s ease-out forwards;
   }
-
-  .animate-scale-in {
-    animation: scaleIn 0.4s ease-out forwards;
-  }
-
-  .animate-bounce-in {
-    animation: bounceIn 0.6s ease-out forwards;
-  }
 }
 
 @keyframes fadeInUp {
   from {
     opacity: 0;
     transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-30px);
   }
   to {
     opacity: 1;
@@ -208,34 +162,6 @@ body {
   }
 }
 
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes bounceIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.3);
-  }
-  50% {
-    transform: scale(1.05);
-  }
-  70% {
-    transform: scale(0.9);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
 /* Responsive Typography */
 @media (max-width: 640px) {
   html {
@@ -255,7 +181,4 @@ body {
     @apply bg-white text-black;
   }
   
-  .no-print {
-    display: none !important;
-  }
 }

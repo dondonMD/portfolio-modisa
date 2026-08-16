@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Navbar from '../components/Navbar';
-import Section from '../components/Section';
 import ProjectCard from '../components/ProjectCard';
 import SkillBadge from '../components/SkillBadge';
 import ContactForm from '../components/ContactForm';
@@ -12,6 +11,10 @@ export default function Home() {
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
+    // Effects only run on the client, but guard anyway: newer Node versions
+    // expose a global `localStorage` during SSR that has no `getItem`.
+    if (typeof window === 'undefined') return;
+
     // Check for saved theme preference or default to light mode
     const savedTheme = localStorage.getItem('theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -28,6 +31,8 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+
     // Update theme
     if (darkMode) {
       document.documentElement.classList.add('dark');
@@ -110,21 +115,15 @@ export default function Home() {
         <meta property="og:url" content="https://modisa-portfolio.vercel.app/" />
         <meta property="og:title" content="Modisa Donald Mukwena - Software Engineer & Computer Science Student" />
         <meta property="og:description" content="Final year Computer Science student and Software Engineer with expertise in full-stack development, Go programming, and network engineering." />
-        <meta property="og:image" content="/assets/og-image.jpg" />
 
         {/* Twitter */}
         <meta property="twitter:card" content="summary_large_image" />
         <meta property="twitter:url" content="https://modisa-portfolio.vercel.app/" />
         <meta property="twitter:title" content="Modisa Donald Mukwena - Software Engineer & Computer Science Student" />
         <meta property="twitter:description" content="Final year Computer Science student and Software Engineer with expertise in full-stack development, Go programming, and network engineering." />
-        <meta property="twitter:image" content="/assets/og-image.jpg" />
 
         {/* Favicon */}
-        <link rel="icon" href="/favicon.ico" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="manifest" href="/site.webmanifest" />
 
         {/* Preload critical resources */}
@@ -170,8 +169,8 @@ export default function Home() {
         {/* Navigation */}
         <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
 
-        {/* Main Content */}
-        <main className="relative">
+      {/* Main Content */}
+      <main className="relative">
           {/* Hero Section */}
           <Hero />
 
